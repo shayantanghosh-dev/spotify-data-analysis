@@ -1,8 +1,19 @@
 <h1 align="center">Spotify User Behavior Analysis</h1>
-<p align="center"><b>Exploratory analytics · Engagement, retention and subscription behavior</b><br/>A spreadsheet-based business intelligence case study using 5,000 synthetic music-streaming records.</p>
+<p align="center"><b>Exploratory analytics · Engagement, retention and subscription behavior</b><br/>A spreadsheet-based business intelligence case study using 4,999 synthetic music-streaming records.</p>
 <p align="center">Google Sheets · CSV · Exploratory data analysis · Dashboarding</p>
 
 ![Existing interactive dashboard screenshot](Dashboard.jpg)
+
+## Interactive case study
+
+Open the client-side dashboard locally using a static file server. It validates the dataset and computes all metrics at runtime, with filters for country, age band, subscription plan/status and device. No credentials or database are required.
+
+```bash
+node --test tests/analysis.test.mjs
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080`. The source CSV reconciles to **4,999 unique user IDs**, mean weekly listening **9.97 hours**, 3-month inactivity flag **21.5%**, and Active subscription status **84.6%**. These are descriptive synthetic-data metrics with the filtered user count as denominator.
 
 ## Business problem
 
@@ -11,7 +22,7 @@ A music-streaming service needs to understand how engagement, device preferences
 ## Data source
 
 - [Spotify User Behavior and Pattern dataset (Kaggle)](https://www.kaggle.com/datasets/sahilislam007/spotify-user-behavior-and-pattern)
-- [Repository CSV](spotify_user_behaviour_realistic_5000_rows.csv), 5,000 synthetic rows and 18 columns.
+- [Repository CSV](spotify_user_behaviour_realistic_5000_rows.csv), 4,999 synthetic user records and 21 columns (the CSV filename says 5000; validation counts the actual records).
 - Dashboard created in Google Sheets; [larger dashboard image](Dashboard.jpg) and [supporting screenshot](image.png) are checked into this repository.
 
 ## Data dictionary
@@ -24,6 +35,7 @@ A music-streaming service needs to understand how engagement, device preferences
 | Advertisement | ad_interaction, ad_conversion_to_subscription |
 | Engagement | avg_listening_hours_per_week, playlists_created, avg_skips_per_day, music_suggestion_rating_1_to_5 |
 | Preferences | favorite_genre, most_liked_feature, desired_future_feature, primary_device |
+| Derived segments | signup_year, age_group, listening_segment |
 
 ## Analysis workflow
 
@@ -60,7 +72,7 @@ Filters permit exploration by country, subscription status, age, genre and devic
 
 ## Limitations
 
-This is a synthetic educational dataset, not Spotify's internal telemetry. The repository includes the CSV and screenshots rather than a shareable live spreadsheet or executable notebook. More robust validation, cohort definitions and real consented data would be necessary for actual product decisions.
+This is a synthetic educational dataset, not Spotify's internal telemetry. The repository includes the CSV and screenshots as well as a reproducible client-side dashboard and automated validation tests. More robust validation, cohort definitions and real consented data would be necessary for actual product decisions.
 
 ---
 
