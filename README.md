@@ -1,19 +1,19 @@
 <h1 align="center">Spotify User Behavior Analysis</h1>
 <p align="center"><b>Exploratory analytics · Engagement, retention and subscription behavior</b><br/>A spreadsheet-based business intelligence case study using 4,999 synthetic music-streaming records.</p>
-<p align="center">Google Sheets · CSV · Exploratory data analysis · Dashboarding</p>
+<p align="center"><a href="https://streaming-behavior-analytics.vercel.app/"><img src="https://img.shields.io/badge/Live_Dashboard-166534?style=flat-square&logo=vercel&logoColor=white" alt="Live dashboard"/></a> <a href="https://github.com/shayantanghosh-dev/spotify-data-analysis/actions/workflows/ci.yml"><img src="https://github.com/shayantanghosh-dev/spotify-data-analysis/actions/workflows/ci.yml/badge.svg" alt="Data validation"/></a> · <a href="https://support.google.com/docs/topic/9054603">Google Sheets</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a> · CSV</p>
 
 ![Existing interactive dashboard screenshot](Dashboard.jpg)
 
 ## Interactive case study
 
-Open the client-side dashboard locally using a static file server. It validates the dataset and computes all metrics at runtime, with filters for country, age band, subscription plan/status and device. No credentials or database are required.
+[Explore the verified live dashboard](https://streaming-behavior-analytics.vercel.app/) or open the client-side dashboard locally using a static file server. It validates the dataset and computes all metrics at runtime, with filters for country, age band, subscription plan/status and device. No credentials or database are required.
 
 ```bash
 node --test tests/analysis.test.mjs
 python -m http.server 8080
 ```
 
-Then open `http://localhost:8080`. The source CSV reconciles to **4,999 unique user IDs**, mean weekly listening **9.97 hours**, 3-month inactivity flag **21.5%**, and Active subscription status **84.6%**. These are descriptive synthetic-data metrics with the filtered user count as denominator.
+Then open `http://localhost:8080`. The source CSV reconciles to **4,999 unique user IDs**, mean weekly listening **9.97 hours**, 3-month inactivity flag **21.5%**, and Active subscription status **84.6%**. These are descriptive synthetic-data metrics with the filtered user count as denominator. The Vercel Hobby deployment was verified on 31 December 2026: full dataset, combined India + Active filter (372 records), reset and mobile layouts at 320px and 375px.
 
 ## Business problem
 
