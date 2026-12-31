@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {parseCSV,validate,calculate,group,filterRows} from "../analysis.mjs";
+const path=new URL("../spotify_user_behaviour_realistic_5000_rows.csv",import.meta.url);
+const rows=validate(parseCSV(readFileSync(path,"utf8")));
+test("dataset integrity: count, unique identifiers and schema",()=>{assert.equal(rows.length,4999);assert.equal(Object.keys(rows[0]).length,21);assert.equal(new Set(rows.map(r=>r.user_id)).size,rows.length);});
+test("aggregate reconciliation and descriptive metrics",()=>{let m=calculate(rows);assert.equal(m.n,4999);assert.ok(Math.abs(m.avgHours-9.9724424885)<1e-8);assert.equal(group(rows,"subscription_status").reduce((sum,g)=>sum+g.count,0),4999);assert.equal(group(rows,"subscription_status").find(g=>g.label==="Active").count,4230);assert.ok(Math.abs(m.inactive-0.2150430086)<1e-8);});
+test("filters combine exactly and empty segment yields null metrics",()=>{const result=filterRows(rows,{country:"India",subscription_status:"Active"});assert.ok(result.length>0&&result.length<rows.length);assert.ok(result.every(r=>r.country==="India"&&r.subscription_status==="Active"));assert.equal(calculate(filterRows(rows,{country:"unknown"})).avgHours,null);});
+test("CSV handles quoted commas, escaped quotes and malformed records",()=>{assert.deepEqual(parseCSV('id,name\r\n1,"one, two"\r\n2,"a""b"\r\n'),[{id:"1",name:"one, two"},{id:"2",name:'a"b'}]);assert.throws(()=>parseCSV('a,b\n1'));assert.throws(()=>parseCSV('a,b\n1,"unfinished'));});
